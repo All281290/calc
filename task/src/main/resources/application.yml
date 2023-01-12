@@ -1,0 +1,39 @@
+server:
+  port: 9590
+management:
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+    enable:
+      http: true
+      jvm: true
+      logback: true
+      process: true
+      system: true
+    tags:
+      application: Test
+    distribution:
+      percentiles-histogram:
+        'http.server.requests': true
+  endpoint:
+    prometheus:
+      enabled: true
+    metrics:
+      enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+
+logging:
+  file:
+    path: C:/work/logs/
+    max-size: 100KB
+    max-history: 3
+    total-size-cap: 1000KB
+
+config:
+  appName: TestApp
+  textForLog: 00000000000000000000000000000000000000000000000000
+  textRepeat: 30000000

@@ -1,0 +1,80 @@
+allprojects {
+  buildscript {
+    repositories {
+      maven {
+        url 'http://nexus.sigma.sbrf.ru:8099/nexus/content/repositories/public'
+        credentials {
+          username = project.property("nexusUser").toString()
+          password = project.property("nexusPassword").toString()
+          allowInsecureProtocol = true
+        }
+      }
+      maven {
+        credentials {
+          username = project.property("nexusUser").toString()
+          password = project.property("nexusPassword").toString()
+          allowInsecureProtocol = true
+        }
+        url 'http://nexus.sigma.sbrf.ru:8099/nexus/content/repositories/internal/'
+      }
+      mavenCentral()
+    }
+  }
+
+  repositories {
+    maven {
+      url 'http://nexus.sigma.sbrf.ru:8099/nexus/content/repositories/public'
+      credentials {
+        username = project.property("nexusUser").toString()
+        password = project.property("nexusPassword").toString()
+        allowInsecureProtocol = true
+      }
+    }
+    mavenCentral()
+  }
+}
+
+buildscript {
+  repositories {
+    maven {
+      url 'http://nexus.sigma.sbrf.ru:8099/nexus/content/repositories/public'
+      credentials {
+        username = project.property("nexusUser").toString()
+        password = project.property("nexusPassword").toString()
+        allowInsecureProtocol = true
+      }
+    }
+    maven {
+      credentials {
+        username = project.property("nexusUser").toString()
+        password = project.property("nexusPassword").toString()
+        allowInsecureProtocol = true
+      }
+      url 'http://nexus.sigma.sbrf.ru:8099/nexus/content/repositories/internal/'
+    }
+    mavenCentral()
+  }
+
+  dependencies {
+    classpath("org.springframework.boot:spring-boot-gradle-plugin:2.6.2")
+    classpath "gradle.plugin.com.google.cloud.tools:jib-gradle-plugin:3.1.4"
+    classpath("org.sonarsource.scanner.gradle:sonarqube-gradle-plugin:2.7.1",
+            "org.sonarsource.scanner.api:sonar-scanner-api:2.7")
+  }
+}
+
+apply plugin: 'java'
+apply plugin: 'idea'
+apply plugin: 'org.sonarqube'
+
+test {
+  maxHeapSize = "1024m"
+  jvmArgs "-XX:MaxPermSize=500m"
+  afterTest { desc, result ->
+    logger.quiet "Test '${desc.name}' [${desc.className}] with result: ${result.resultType}"
+  }
+}
+
+dependencies {
+  implementation project(":task")
+}

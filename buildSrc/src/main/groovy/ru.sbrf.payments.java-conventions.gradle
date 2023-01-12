@@ -1,0 +1,32 @@
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+}
+
+repositories {
+    maven {
+        url 'http://nexus.sigma.sbrf.ru:8099/nexus/content/repositories/public'
+        credentials {
+            username = project.property("nexusUser").toString()
+            password = project.property("nexusPassword").toString()
+            allowInsecureProtocol = true
+        }
+    }
+    mavenCentral()
+}
+
+java.sourceCompatibility = JavaVersion.VERSION_11
+java.targetCompatibility = JavaVersion.VERSION_11
+compileJava.options.encoding = "UTF-8"
+compileTestJava.options.encoding = "UTF-8"
+
+group = 'ru.sbrf.test'
+version = '01.00.01'
+
+publishing {
+    publications {
+        maven(MavenPublication) {
+            from(components.java)
+        }
+    }
+}
