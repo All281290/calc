@@ -14,12 +14,11 @@ public class TextDriver {
 	}
 
 	public char nextChar() {
-		if (pos < text.length() - 1) {
-			ch = text.charAt(++pos);
+		if (pos < text.length()) {
+			ch = text.charAt(pos++);
 		} else {
 			ch = END_OF_TEXT;
 		}
-
 		return ch;
 	}
 

@@ -1,10 +1,8 @@
 package ru.sbrf.test.exp;
 
-import org.glassfish.pfl.basic.contain.Pair;
-
 public class ExpressionExecutor {
 	private final TextScanner textScanner;
-	private Pair<Lexem, String> lex;
+	private LexemData lex;
 
 	public ExpressionExecutor(String expression) {
 		textScanner = new TextScanner(new TextDriver(expression));
@@ -16,21 +14,30 @@ public class ExpressionExecutor {
 
 	public int execute() {
 		nextLexem();
-		return expression();
+		int result = expression();
+
+		if (lex.getLexem() != Lexem.EOT) {
+			throw new ParseException(textScanner.getPos(), "Лишние символы в конце");
+		}
+
+		return result;
 	}
 
 	private int expression() {
 		var a = term();
-		var sign = lex.first();
+		var sign = lex.getLexem();
+
 		while (sign == Lexem.MINUS || sign == Lexem.PLUS) {
 			nextLexem();
 			var b = term();
+
 			if (sign == Lexem.PLUS) {
 				a = a + b;
 			} else {
-				a = a + b;
+				a = a - b;
 			}
-			sign = lex.first();
+
+			sign = lex.getLexem();
 		}
 
 		return a;
@@ -38,32 +45,41 @@ public class ExpressionExecutor {
 
 	private int term() {
 		var a = factor();
-		var sign = lex.first();
+		var sign = lex.getLexem();
+
 		while (sign == Lexem.MULTIPLY || sign == Lexem.DIVIDE) {
 			nextLexem();
 			var b = factor();
+
 			if (sign == Lexem.MULTIPLY) {
 				a = a * b;
 			} else {
+				if (b == 0) {
+					throw new ArithmeticException("Деление на ноль");
+				}
 				a = a / b;
 			}
-			sign = lex.first();
+
+			sign = lex.getLexem();
 		}
+
 		return a;
 	}
 
 	private int factor() {
-		if (lex.first() == Lexem.OPEN_BRACKET) {
+		if (lex.getLexem() == Lexem.OPEN_BRACKET) {
 			nextLexem();
 			var result = expression();
-			if (lex.first() == Lexem.CLOSE_BRACKET) {
+
+			if (lex.getLexem() == Lexem.CLOSE_BRACKET) {
 				nextLexem();
 				return result;
 			} else {
 				throw new ParseException(textScanner.getPos(), "Ожидается ')'");
 			}
-		} else if (lex.first() == Lexem.NUMBER) {
-			var result = Integer.parseInt(lex.second());
+
+		} else if (lex.getLexem() == Lexem.NUMBER) {
+			var result = Integer.parseInt(lex.getValue());
 			nextLexem();
 			return result;
 		} else {

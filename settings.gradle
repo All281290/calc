@@ -1,1 +1,3 @@
-include ':task'
+rootProject.name = "testtask"
+
+include("task")

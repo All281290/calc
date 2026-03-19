@@ -1,4 +1,4 @@
-package ru.sbrf.test.rest;
+package ru.sbrf.test.dto;
 
 public class HealthCheckResponse {
 	private String appName;

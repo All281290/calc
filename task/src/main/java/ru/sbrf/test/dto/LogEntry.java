@@ -1,16 +1,17 @@
-package ru.sbrf.test.rest;
+package ru.sbrf.test.dto;
 
 public class LogEntry {
-	private long logTime = -1L;
+
+	private long logTime;
 	private String expression;
 	private String message;
 
-	public long getLogTime() {
-		return logTime;
+	public LogEntry() {
+		this.logTime = System.currentTimeMillis();
 	}
 
-	public void setLogTime(long logTime) {
-		this.logTime = logTime;
+	public long getLogTime() {
+		return logTime;
 	}
 
 	public String getExpression() {
@@ -27,5 +28,14 @@ public class LogEntry {
 
 	public void setMessage(String message) {
 		this.message = message;
+	}
+
+	@Override
+	public String toString() {
+		return "LogEntry{" +
+				"logTime=" + logTime +
+				", expression='" + expression + '\'' +
+				", message='" + message + '\'' +
+				'}';
 	}
 }

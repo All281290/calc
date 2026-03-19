@@ -4,13 +4,14 @@ public enum Lexem {
 	NUMBER{
 		@Override
 		public boolean isFit(TextDriver textDriver) {
-			return '0' <= textDriver.getCh() && textDriver.getCh() < '9';
+
+			return '0' <= textDriver.getCh() && textDriver.getCh() <= '9';
 		}
 
 		@Override
 		public String parse(TextDriver textDriver) {
 			var stringBuilder = new StringBuilder();
-			while ('0' <= textDriver.getCh() && textDriver.getCh() < '9') {
+			while ('0' <= textDriver.getCh() && textDriver.getCh() <= '9') {
 				stringBuilder.append(textDriver.getCh());
 				textDriver.nextChar();
 			}
